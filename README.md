@@ -81,3 +81,63 @@ mcpServers:
 - Clicks `Ctrl + Shift + P` and search for `Developer: Reload Window` to reload the window
 - Clicks `Ctrl + Shift + P` and search for `MCP: List Server` and select `{local_mcp}`
 - Start the mcp ({local_mcp})
+
+
+## Example backup of the Continue configuration
+```
+name: My Config
+version: 1.0.0
+schema: v1
+models:
+  - name: qwen2.5-coder:1.5b
+    provider: ollama
+    model: qwen2.5-coder:1.5b
+    apiBase: http://localhost:11434
+    roles:
+      - autocomplete
+    defaultCompletionOptions:
+      temperature: 0.7
+      maxTokens: 1500
+  - name: qwen2.5-coder:14b
+    provider: ollama
+    model: qwen2.5-coder:14b
+    apiBase: http://localhost:11434
+    roles:
+      - chat
+      - edit
+      - apply
+    defaultCompletionOptions:
+      temperature: 0.7
+      maxTokens: 1500
+
+  - name: llama3.1:latest (Tool Mode)
+    provider: openai      # <--- เปลี่ยนจาก ollama เป็น openai
+    model: llama3.1:latest
+    apiBase: http://localhost:11434/v1  # <--- เติม /v1 ต่อท้ายพอร์ตเดิม
+    apiKey: "ollama"
+    systemMessage: "You are a helpful assistant. You have access to tools. You MUST invoke tools using the proper tool calling API. DO NOT output raw JSON blocks in the chat."
+    roles:
+      - chat
+      - edit
+      - apply
+    defaultCompletionOptions:
+      temperature: 0.7
+      maxTokens: 1500
+  
+mcpServers:
+  - name: "my_local_tools"
+    command: "/Users/pluto/Documents/git/mcp101/.venv/bin/mcp"
+    args: 
+      - "run"
+      - "/Users/pluto/Documents/git/mcp101/my_server.py"
+
+  - name: "dbt_local"
+    command: "uvx" # ใช้ uvx เพื่อรันแพ็กเกจ dbt-mcp ได้โดยตรงแบบไม่ต้องโหลดมาติดตั้งเอง
+    args: 
+      - "dbt-mcp"
+    env:
+      # ใส่ Path โฟลเดอร์โปรเจกต์ dbt ของคุณ
+      DBT_PROJECT_DIR: "/Users/pluto/Documents/git/ชื่อโฟลเดอร์โปรเจกต์_dbt_ของคุณ" 
+      # ใส่ Path ของตัวรัน dbt ที่ได้จากคำสั่ง which dbt
+      DBT_PATH: "/Users/pluto/path/to/bin/dbt"
+  ```
