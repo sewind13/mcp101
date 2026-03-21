@@ -1,2 +1,70 @@
 ## 1. Add decpendemcy
 - Run command `uv add fastmcp`
+
+## 2. Create interface of MCP server
+- Check file `my_server.py`
+
+## 3. Debug MCP server
+- run `uv run mcp dev my_server.py`
+
+## 3. Config a MCP to use with the local LLM (Ollama)
+- Press `Ctrl + Shift + P` to open command pallete.
+- Type `"MCP: Open User Configuration"` to open MCP configuration.
+- Add local MPC in the configuration
+```
+{
+  "mcpServers": {
+    "my-python-server": {
+      "command": "python",
+      "args": ["/Users/pluto/Documents/git/mcp101/my_server.py"], 
+      "env": {}
+    }
+  }
+}
+```
+- Add local MCP on the Continue configuration
+```
+name: My Config
+version: 1.0.0
+schema: v1
+models:
+  - name: llama3.1:latest (Tool Mode)
+    provider: openai      # <--- เปลี่ยนจาก ollama เป็น openai
+    model: llama3.1:latest
+    apiBase: http://localhost:11434/v1  # <--- เติม /v1 ต่อท้ายพอร์ตเดิม
+    apiKey: "ollama"
+    systemMessage: "You are a helpful assistant. You have access to tools. You MUST invoke tools using the proper tool calling API. DO NOT output raw JSON blocks in the chat."
+    roles:
+      - chat
+      - edit
+      - apply
+    defaultCompletionOptions:
+      temperature: 0.7
+      maxTokens: 1500
+  
+mcpServers:
+  - name: "my_local_tools"
+    command: "/Users/pluto/Documents/git/mcp101/.venv/bin/mcp"
+    args: 
+      - "run"
+      - "/Users/pluto/Documents/git/mcp101/my_server.py"
+```
+
+## 4. Config a MCP to use with the copilot in the vscode
+- Create folder `.vscode` under exsting proeject
+- Create file `mcp.json` under the `.vscode` folder in the previous step
+- Write the configuration in the `mcp.json`
+```
+{
+  "mcpServers": {
+    "my-python-server": {
+      "command": "python",
+      "args": ["/Users/pluto/Documents/git/mcp101/my_server.py"], 
+      "env": {}
+    }
+  }
+}
+```
+- Clicks `Ctrl + Shift + P` and search for `Developer: Reload Window` to reload the window
+- Clicks `Ctrl + Shift + P` and search for `MCP: List Server` and select `{local_mcp}`
+- Start the mcp ({local_mcp})
