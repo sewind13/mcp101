@@ -81,6 +81,14 @@ mcpServers:
 - Clicks `Ctrl + Shift + P` and search for `Developer: Reload Window` to reload the window
 - Clicks `Ctrl + Shift + P` and search for `MCP: List Server` and select `{local_mcp}`
 - Start the mcp ({local_mcp})
+- Run `Inspector MPC`
+  - Declare environment variable
+  """
+  export DBT_PROJECT_DIR="/Users/pluto/Documents/git/ชื่อโฟลเดอร์_dbt_ของคุณ"
+  export DBT_PATH="/Users/pluto/path/to/bin/dbt"
+  """
+  - Run command to open MCP inspector `npx @modelcontextprotocol/inspector uvx dbt-mcp`
+  - Open the url `http://localhost:5173`
 
 
 ## Example backup of the Continue configuration
