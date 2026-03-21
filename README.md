@@ -1,3 +1,5 @@
+Docs: https://docs.continue.dev/guides/ollama-guide
+
 ## 1. Add decpendemcy
 - Run command `uv add fastmcp`
 
@@ -56,11 +58,22 @@ mcpServers:
 - Write the configuration in the `mcp.json`
 ```
 {
-  "mcpServers": {
-    "my-python-server": {
-      "command": "python",
-      "args": ["/Users/pluto/Documents/git/mcp101/my_server.py"], 
-      "env": {}
+  "servers": {
+    "my_local_tools": {
+      "command": "/Users/pluto/Documents/git/mcp101/.venv/bin/python",
+      "args": [
+        "/Users/pluto/Documents/git/mcp101/my_server.py"
+      ]
+    },
+    "dbt_local": {
+      "command": "uvx",
+      "args": [
+        "dbt-mcp"
+      ],
+      "env": {
+        "DBT_PROJECT_DIR": "/Users/pluto/Documents/git/ชื่อโฟลเดอร์_dbt_ของคุณ",
+        "DBT_PATH": "/Users/pluto/path/to/bin/dbt"
+      }
     }
   }
 }
