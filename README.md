@@ -1,7 +1,14 @@
+# mcp101
+
+A minimal local MCP server in Python (`my_server.py`: one tool `calculate_area`, one resource `memo://notes`, built with `FastMCP` from the `mcp` SDK), plus notes on wiring it and `dbt-mcp` into Continue (with Ollama models) and VS Code Copilot.
+
+Status: learning sandbox — last commit 2026-03-22
+
 Docs: https://docs.continue.dev/guides/ollama-guide
 
 ## 1. Add decpendemcy
 - Run command `uv add fastmcp`
+- In a fresh clone, `uv sync` installs what `pyproject.toml` already lists (`fastmcp`, `mcp[cli]`)
 
 ## 2. Create interface of MCP server
 - Check file `my_server.py`
@@ -9,7 +16,7 @@ Docs: https://docs.continue.dev/guides/ollama-guide
 ## 3. Debug MCP server
 - run `uv run mcp dev my_server.py`
 
-## 3. Config a MCP to use with the local LLM (Ollama)
+## 4. Config a MCP to use with the local LLM (Ollama)
 - Press `Ctrl + Shift + P` to open command pallete.
 - Type `"MCP: Open User Configuration"` to open MCP configuration.
 - Add local MPC in the configuration
@@ -52,7 +59,7 @@ mcpServers:
       - "/Users/pluto/Documents/git/mcp101/my_server.py"
 ```
 
-## 4. Config a MCP to use with the copilot in the vscode
+## 5. Config a MCP to use with the copilot in the vscode
 - Create folder `.vscode` under exsting proeject
 - Create file `mcp.json` under the `.vscode` folder in the previous step
 - Write the configuration in the `mcp.json`
@@ -149,3 +156,6 @@ mcpServers:
       # ใส่ Path ของตัวรัน dbt ที่ได้จากคำสั่ง which dbt
       DBT_PATH: "/Users/pluto/path/to/bin/dbt"
   ```
+
+## Related repos
+- dbt101 — a dbt project of the kind `dbt-mcp` points at via `DBT_PROJECT_DIR`
